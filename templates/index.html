@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">Latest Posts</h1>
+
+{% if posts %}
+    {% for post in posts %}
+       <div class="post-card">
+    <h2>
+        <a href="/post/{{ post[0] }}">{{ post[1] }}</a>
+    </h2>
+
+    <p>
+        {{ post[2][:150] }}...
+    </p>
+
+   <small>
+    Written by {{ post[4] }} | {{ post[5] }}
+</small>
+  
+    <br>
+
+    <p>❤️ Likes: {{ post[6] }}</p>
+
+<form action="/like/{{ post[0] }}" method="POST" style="display:inline;">
+    <button type="submit">Like</button>
+</form>
+
+    {% if session.get("user_id") == post[3] %}
+        <a href="/edit/{{ post[0] }}">Edit</a>
+
+        <form action="/delete/{{ post[0] }}" method="POST" style="display:inline;">
+            <button type="submit">Delete</button>
+        </form>
+    {% endif %}
+</div>
+    {% endfor %}
+{% else %}
+    <p>No posts yet. Stay tuned!</p>
+{% endif %}
+
+{% endblock %}

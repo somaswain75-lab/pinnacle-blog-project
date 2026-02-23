@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h1 class="page-title">Create New Post</h1>
+
+<form method="POST" class="post-form">
+
+    <label>Title</label>
+    <input type="text" name="title" required>
+
+    <label>Content</label>
+    <textarea name="content" rows="8" required></textarea>
+
+    <button type="submit">Publish Post</button>
+
+</form>
+
+{% endblock %}
